@@ -47,6 +47,7 @@ writing):
 | `k8sag`      | SAS Viya Platform Operations: Updating Software Tasks            | **Pre-update Checklist** (ch. 1) + update procedure |
 | `itopsplan`  | Upcoming Critical Changes for SAS Viya Platform                  | forward-looking warnings |
 | `itopsup`    | SAS Viya Platform Operations: Versions in Standard Support and Update Paths | k8s/tooling support matrix |
+| `calinventory` | SAS Viya Platform: Inventory                                   | inventory collector CronJob (scan/comparison reports) — always recommend running this before an update, see PROMPT.md Step D |
 
 Docset ids are stable across collection versions (they're the book, not the
 release) — only their content and their own internal `version` changes
@@ -75,6 +76,20 @@ curl -sS -o k8sag_v080.pdf \
 # -> 200, application/pdf, ~0.5MB, contains "Pre-update Checklist" / "Complete the Checklist"
 ```
 
+## 4. Stable whole-book landing page (for citation links)
+
+```
+https://go.documentation.sas.com/doc/en/{collection}/{version}/{docsetId}/titlepage.htm
+```
+
+Confirmed 200 for every docset/version combination tried (`dplynotes`, `k8sag`,
+`calinventory`, all under `v_080`) — and confirmed this isn't just a SPA
+fallback serving 200 for anything: a bogus topic path and a bogus docset id
+both correctly 404 under the same collection/version. This is the link to use
+whenever PROMPT.md asks you to cite a source with a "working link" and you
+don't have a specific, confirmed topic URL — it always resolves to the right
+book, at the right version, with zero guessing.
+
 ## Fallback: single-topic HTML pages
 
 The human-facing URL pattern (what you get from "copy link" in the doc site)
@@ -85,6 +100,10 @@ https://go.documentation.sas.com/doc/en/{collection}/{version}/{docsetId}/{topic
 ```
 
 e.g. `https://go.documentation.sas.com/doc/en/sasadmincdc/v_080/dplynotes/p1mz08ti98whkin0zeliogfhf5m8.htm`.
-This works (confirmed 200), but `{topicId}` can shift between releases, and a
-single topic page won't give you the whole book. Prefer the PDF API above;
-use this form only if the user hands you a specific link to open.
+This works (confirmed 200), but `{topicId}` is an opaque hash with no derivable
+relationship to the topic title or section number — it **cannot be
+guessed or pattern-matched** from a heading alone, and it can also shift
+between releases. Only use a `{topicId}` link if you've actually obtained it
+(the user handed it to you, or you fetched/browsed the page yourself and
+confirmed it resolves) — never fabricate one. Otherwise use the `titlepage.htm`
+pattern above.

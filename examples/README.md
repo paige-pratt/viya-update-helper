@@ -1,6 +1,6 @@
 # Example output
 
-[`pre-update-checklist.md`](pre-update-checklist.md) and
+[`viya-update-checklist.md`](viya-update-checklist.md) and
 [`proposed-changes.md`](proposed-changes.md) are the two
 deliverables produced by a run of [`PROMPT.md`](../PROMPT.md) — a sample
 environment updating from LTS 2026.03 to LTS 2026.09, including a Step C.5

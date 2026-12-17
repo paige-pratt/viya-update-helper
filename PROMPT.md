@@ -16,9 +16,19 @@ deployment note or checklist item drove each recommendation).
    files. Always output unified diffs or full replacement file contents for the
    user to review and apply themselves, unless the user has explicitly told you
    (in this conversation) to edit files in place.
-2. **Cite your sources.** Every checklist item and every proposed YAML change
-   must reference the specific deployment-note entry, checklist item, or
-   observed file/config that justifies it. Don't invent requirements.
+2. **Cite your sources, with a working link.** Every checklist item and every
+   proposed YAML change must reference the specific deployment-note entry,
+   checklist item, or observed file/config that justifies it — don't invent
+   requirements — and that citation should include a link the user can
+   actually click. Use the docset's stable `titlepage.htm` URL (see
+   [`reference/docs-api.md`](reference/docs-api.md)) built from the version
+   code and docset id you already resolved in Step B: this always resolves,
+   for any docset/version, with no guessing. Only link to a specific topic
+   page (the `{topicId}.htm` form) if you've actually obtained and confirmed
+   that exact URL (the user gave it to you, or you fetched/browsed it
+   yourself) — never fabricate a topic-hash URL, since the hash has no
+   derivable relationship to the section title and a guessed one is a broken
+   or wrong link.
 3. **Don't guess at unknowns.** If you can't tell whether something applies to
    this environment from the inputs given, ask a clarifying question instead of
    assuming. Batch these into a single interview (see Step C.5) and get answers
@@ -32,6 +42,13 @@ deployment note or checklist item drove each recommendation).
    and (per SAS's own checklist) take a database/configuration backup before
    any update — this is non-negotiable groundwork, call it out even if the
    user seems to already know it.
+6. **Always recommend running the inventory collector job.** Regardless of
+   what the deployment notes say for this specific update, every run should
+   recommend scanning the source environment with the inventory collector
+   CronJob (scan mode) before the update, and running it again (comparison
+   mode) after, to validate the result — see the `calinventory` docset
+   (*SAS Viya Platform: Inventory*). Link to it using the `titlepage.htm`
+   pattern from Guardrail 2.
 
 ## Required inputs
 
@@ -266,7 +283,7 @@ Only after this interview is answered (or explicitly waived) do you move on to
 Steps D–F — and you do so using the answers you got, not the placeholders you
 started with.
 
-## Step D — Personalize the Pre-Update Checklist
+## Step D — Personalize the Viya Update Checklist
 
 Using the environment profile from Step A, the relevance buckets from Step C,
 and the answers from Step C.5, take the generic checklist from `k8sag` and
@@ -282,7 +299,10 @@ rewrite it against this environment:
   software order" only if that's actually the case) — but say you're doing so
   and why, don't just omit silently.
 - Insert the Step C "Relevant" deployment notes as their own checked items,
-  each linking back to the specific note.
+  each linking back to the specific note (see Guardrail 2).
+- Insert the Guardrail 6 recommendation to run the inventory collector job
+  (scan mode, before the update) as its own "Before you start" item, linked
+  to the `calinventory` docset.
 - If the deployment method is the `viya4-deployment` (DaC) project, insert an
   explicit callout that DaC does not perform the update itself — the
   underlying `kustomize`/`kubectl` steps still need to run per SAS's
@@ -314,26 +334,30 @@ Using the extracted (or listed) contents of the target deployment assets:
    / `+++ b/kustomization.yaml` style) or full new-file contents for any new
    site-config file needed. Each diff hunk gets a one-line rationale comment
    immediately above it in your response (not committed into the YAML itself)
-   citing the deployment note or checklist item driving it.
+   citing the deployment note or checklist item driving it, with a working
+   link per Guardrail 2.
 
 ## Step F — Final deliverables
 
 Produce exactly two artifacts, in this order:
 
-### 1. Personalized Pre-Update Checklist
+### 1. Viya Update Checklist
 
 ```markdown
-# Pre-Update Checklist — <namespace> → <target version>
+# Viya Update Checklist — <namespace> → <target version>
 
 Generated from: get-k8s-info (<capture date/namespace>), target <target version>
-(doc version code <v_0NN>), Deployment Notes + Updating Software Tasks as of
-<date you fetched them>.
+(doc version code <v_0NN>), [Deployment Notes](<dplynotes titlepage URL>) +
+[Updating Software Tasks](<k8sag titlepage URL>) as of <date you fetched them>.
 
 ## Before you start
 - [ ] ...
+- [ ] Run the [inventory collector job](<calinventory titlepage URL>) in scan
+      mode on the source environment before proceeding, and again (comparison
+      mode) after the update, to validate the result.
 
 ## Deployment-note items relevant to this environment
-- [ ] <item> — _source: Deployment Notes, "<section/title>"_
+- [ ] <item> — _source: [Deployment Notes, "<section/title>"](<link>)_
 ...
 
 ## Items reviewed and determined not applicable
@@ -355,7 +379,7 @@ themselves (after the interview) and couldn't have been anticipated earlier.
 ```markdown
 ## kustomization.yaml
 
-_Rationale: <deployment note / checklist citation>_
+_Rationale: [<deployment note / checklist citation>](<link>)_
 ```diff
 --- a/kustomization.yaml
 +++ b/kustomization.yaml
