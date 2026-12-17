@@ -1,0 +1,23 @@
+---
+apiVersion: builtin
+kind: PatchTransformer
+metadata:
+  name: compute-server-add-nfs-mount
+patch: |-
+  - op: add
+    path: /template/spec/volumes/-
+    value:
+      name: nfs-data
+      nfs:
+        path: /export/viya-ns/data
+        server: 192.168.2.4
+  - op: add
+    path: /template/spec/containers/0/volumeMounts/-
+    value:
+      mountPath: /mnt/viya-share/data
+      name: nfs-data
+target:
+  kind: PodTemplate
+  version: v1
+  labelSelector: sas.com/template-intent=sas-launcher
+---

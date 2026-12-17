@@ -1,0 +1,42 @@
+---
+# /home/jumpuser/viya4-deployment/blue-viya-ns-aks/viya-ns/site-config/azure-storage/azure-storage/azure-files-mount-pv-cas.yaml
+# mounts the pv inside CAS
+# usage: include with kustomize build / Viya Deployment project 
+---
+apiVersion: builtin
+kind: PatchTransformer
+metadata:
+  name: mount-mtes00tt00storage-viya-ns-cas
+# claimName: hr-volume-claim  :: value equal to the metadata.name property from the PVC 
+# mountPath: {} :: value equal to the File Shares value in Azure (e.g. the root of the share)
+patch: |-
+  # mount /mnt/viya-ns-file-share
+  - op: add
+    path: /spec/controllerTemplate/spec/volumes/-
+    value:
+      name: mtes00tt00storage-viya-ns
+      persistentVolumeClaim:
+        claimName: mtes00tt00storage-viya-ns-claim
+  - op: add
+    path: /spec/controllerTemplate/spec/containers/0/volumeMounts/-
+    value:
+      name: mtes00tt00storage-viya-ns
+      mountPath: /mnt/viya-ns-file-share
+  # mount /mnt/viya-ns-oppty-data
+  - op: add
+    path: /spec/controllerTemplate/spec/volumes/-
+    value:
+      name: mtes00tt00storage-viya-ns-oppty
+      persistentVolumeClaim:
+        claimName: mtes00tt00storage-viya-ns-oppty-claim
+  - op: add
+    path: /spec/controllerTemplate/spec/containers/0/volumeMounts/-
+    value:
+      name: mtes00tt00storage-viya-ns-oppty
+      mountPath: /mnt/viya-ns-oppty-data
+target:
+  group: viya.sas.com
+  kind: CASDeployment
+  name: .*
+  version: v1alpha1
+---

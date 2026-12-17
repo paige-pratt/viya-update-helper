@@ -1,0 +1,26 @@
+# /home/jumpuser/viya4-deployment/blue-viya-ns-aks/viya-ns/site-config/azure-storage/azure-storage/azure-files-create-pv.yaml
+# this is used to create the PV for the pods
+# todo: lock down from 777
+# todo: add uid / gid
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+   name: mtes00tt00storage-viya-ns-oppty
+   # The label is used for matching the exact claim
+   labels:
+      usage: mtes00tt00storage-viya-ns-oppty
+spec:
+   capacity:
+      storage: 512Gi
+   accessModes:
+      - ReadWriteMany
+   persistentVolumeReclaimPolicy: Retain
+   azureFile:
+      secretName: azure-files-key-2
+      shareName: viya-ns-oppty-data
+      secretNamespace: viya-ns
+      readOnly: false
+   mountOptions:
+   - dir_mode=0777
+   - file_mode=0777

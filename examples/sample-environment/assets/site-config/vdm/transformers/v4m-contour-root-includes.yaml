@@ -1,0 +1,18 @@
+- op: add
+  path: /spec/includes/-
+  value:
+    name: sas-cas-server-default
+- op: add
+  path: /spec/includes/-
+  value:
+    name: sas-esp-servers
+- op: add
+  path: /spec/includes/-
+  value:
+    name: v4m-grafana
+    namespace: monitoring
+- op: add
+  path: /spec/includes/-
+  value:
+    name: v4m-osd
+    namespace: logging

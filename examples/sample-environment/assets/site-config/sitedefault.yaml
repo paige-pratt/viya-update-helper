@@ -1,0 +1,9 @@
+config/application/sas.logon.initial/user: sasboot
+config/application/sas.logon.initial/password: {{ sensitive data removed }}
+# reference: https://rndconfluence.sas.com/confluence/pages/viewpage.action?spaceKey=~miroda&title=Azure+IAM+Integration+with+SAS+Viya
+config:
+  identities:
+    sas.identities:
+      cache.enabled: false
+    spring:
+      profiles.active: identities-local
