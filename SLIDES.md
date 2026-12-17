@@ -69,11 +69,10 @@ Nothing is applied for you — diffs only, you review and apply.
 
 ## See it in action
 
-`examples/sample-run/` has a real, unedited run:
+`examples/` has a real, unedited run's output (LTS 2026.03 → LTS 2026.09):
 
-- `sample-environment/` + `sas-bases-sample.tgz` as inputs (LTS 2026.03 → LTS 2026.09)
-- The actual interview questions it asked
 - The resulting checklist and proposed diffs
+- Narrative of the interview questions it asked along the way
 
 Start here if you want to see the output shape before running it yourself.
 
@@ -81,8 +80,8 @@ Start here if you want to see the output shape before running it yourself.
 
 ## Try it
 
-Repo: `viya-update-helper` (private, `Tucker-Thames_sasinst`)
+Repo: [github.com/tucker-thames/viya-update-helper](https://github.com/tucker-thames/viya-update-helper)
 
 - `PROMPT.md` — the whole instruction set, start here
 - `README.md` — overview and quick start
-- `examples/sample-run/` — a worked example
+- `examples/` — a worked example

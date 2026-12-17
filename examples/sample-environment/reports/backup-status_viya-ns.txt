@@ -1,5 +1,0 @@
-NAME                                STATUS     COMPLETIONS   DURATION   AGE     SAS-BACKUP-ID      BACKUP-JOB-TYPE    SAS-BACKUP-JOB-STATUS   SAS-BACKUP-PERSISTENCE-STATUS   SAS-BACKUP-DATASOURCE-TYPES              SAS-BACKUP-INCLUDE-POSTGRES
-sas-scheduled-backup-job-29898390   Complete   1/1           11h        27d     20261105-183205F   scheduled-backup   Completed               available                       cas_fileSystem_postgres_configurations   true
-sas-scheduled-backup-job-29908470   Complete   1/1           9h         20d     20261112-183205F   scheduled-backup   Completed               available                       configurations_cas_fileSystem_postgres   true
-sas-scheduled-backup-job-29918550   Complete   1/1           9h         13d     20261119-183205F   scheduled-backup   Completed               available                       postgres_configurations_cas_fileSystem   true
-sas-scheduled-backup-job-29928630   Complete   1/1           8h         6d19h   20261126-183205F   scheduled-backup   Completed               available                       configurations_cas_fileSystem_postgres   true

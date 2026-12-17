@@ -42,8 +42,8 @@ hand back a personalized checklist plus proposed YAML diffs — see
 [`PROMPT.md`](PROMPT.md) for the exact workflow, output format, and
 guardrails (it proposes changes, it never silently edits your files).
 
-See [`examples/sample-run/`](examples/sample-run/) for a real, unedited run's
-output, including the interview.
+See [`examples/`](examples/) for a real, unedited run's output, including
+the interview.
 
 ### In Claude Code
 
@@ -79,5 +79,5 @@ PROMPT.md                              the portable instruction set (start here)
 reference/docs-api.md                  the SAS documentation.sas.com API, verified
 reference/input-glossary.md            where to find what, inside get-k8s-info output
 scripts/fetch-release-docs.sh          downloads release docs as PDFs via the API
-examples/sample-run/                   a real run's output, interview included
+examples/                              a real run's output, interview included
 ```

@@ -1,11 +1,9 @@
 # Raw/scratch captures (real get-k8s-info dumps, supplemental site-config
-# tarballs, etc.) stay local only — they're often large and can carry secrets
-# (private keys, certs) beyond what get-k8s-info redacts. The curated,
-# intentional fixtures under examples/ (sample-environment/, sas-bases-sample.tgz,
-# sample-run/) are tracked on purpose — see examples/README.md.
+# tarballs, deployment-assets archives, etc.) stay local only — they're often
+# large and can carry secrets (private keys, certs) beyond what get-k8s-info
+# redacts. Only the example-run output under examples/ is tracked.
 examples/*.tgz
 examples/*.tar.gz
-!examples/sas-bases-sample.tgz
 /site-config.tar.gz
 
 # Scratch space for ad hoc runs of the assistant against real customer data

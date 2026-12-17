@@ -1,8 +1,0 @@
-apiVersion: v1
-kind: ConfigMap
-metadata:
-  name: sas-deployment-buildinfo
-data:
-  git-hash: "1987ea2d1c2a17bc5a7d2ffcd418593b595873cd"
-  timestamp: "2024-07-17T03:27:00Z"
-  deployment-tooling: "docker"

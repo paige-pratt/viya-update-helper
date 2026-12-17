@@ -1,9 +1,0 @@
----
-apiVersion: builtin
-kind: SecretGenerator
-metadata:
-  name: sas-license
-behavior: merge
-type: sas.com/license
-literals:
-  - SAS_LICENSE=REDACTED-NOT-A-REAL-SAS-LICENSE-JWT

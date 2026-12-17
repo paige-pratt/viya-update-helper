@@ -1,8 +1,0 @@
----
-apiVersion: builtin
-kind: ConfigMapGenerator
-metadata:
-  name: sas-shared-config
-behavior: merge
-literals:
-  - SAS_SERVICES_URL=https://verde-viya.viya-ns.unx.sas.com:443
