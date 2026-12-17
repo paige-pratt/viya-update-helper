@@ -53,7 +53,7 @@ runs this as a skill (`/viya-update-assistant` once this repo is on your
 `CLAUDE.md`/skills path) — it just points Claude Code at `PROMPT.md` and adds
 tool-specific wiring (archive extraction, `WebFetch`).
 
-### With another AI (ChatGPT, Gemini, etc.)
+### With another AI (Copilot, ChatGPT, Gemini, etc.)
 
 Paste the contents of `PROMPT.md` as your system/first message, then provide
 the three inputs above. If your assistant can't browse the web, run
